@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO Meta Tags -->
+  <title>BrightPath Math &amp; SAT Tutoring | Private Academic Tutor</title>
+  <meta name="description"
+    content="Calm, structured 1-on-1 math coaching for Grades 9–12 in Algebra II, Pre-Calculus, and Digital SAT Math. Online via Zoom or at Oakwood Public Library. Book a free 20-minute diagnostic call." />
+
+  <!-- Open Graph (Link Preview Card for WhatsApp, LinkedIn, Slack, iMessage) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="BrightPath Math &amp; SAT Tutoring — Private Academic Tutor" />
+  <meta property="og:description"
+    content="Calm, structured 1-on-1 math coaching that turns test anxiety into measurable confidence for Grades 9–12. Book a free 20-minute diagnostic call." />
+  <meta property="og:url" content="https://your-username.github.io/brightpath-tutoring/" />
+  <meta property="og:image"
+    content="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=1200&q=80" />
+
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #1e3a5f;
+      --primary-hover: #162c49;
+      --accent: #d97706;
+      --accent-hover: #b45309;
+      --border: #e2e8f0;
+      --error: #b91c1c;
+      --success-bg: #ecfdf5;
+      --success-text: #065f46;
+      --warn-bg: #fffbeb;
+      --warn-text: #92400e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header & Navigation */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 64px;
+      flex-wrap: wrap;
+      padding: 8px 0;
+    }
+
+    .brand {
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a:not(.btn) {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 500;
+      padding: 10px 6px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .nav-links a:not(.btn):hover {
+      color: var(--accent-hover);
+    }
+
+    .nav-links a.btn-primary {
+      color: #ffffff;
+      padding: 10px 18px;
+      min-height: 44px;
+    }
+
+    .nav-links a.btn-primary:hover {
+      color: #ffffff;
+      background: var(--primary-hover);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 1rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: background-color 0.15s ease, transform 0.05s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(30, 58, 95, 0.06);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 56px 0 48px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .hero-grid > *,
+    .card,
+    .field,
+    .contact-box {
+      min-width: 0;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-hover);
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4.5vw, 2.9rem);
+      line-height: 1.15;
+      margin-bottom: 16px;
+      color: var(--primary);
+    }
+
+    .hero p {
+      font-size: 1.08rem;
+      color: var(--muted);
+      margin-bottom: 24px;
+      max-width: 56ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 10px 28px rgba(30, 58, 95, 0.08);
+    }
+
+    .hero-card h2 {
+      font-size: 1.1rem;
+      margin-bottom: 12px;
+      color: var(--primary);
+    }
+
+    .hero-card ul {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      color: var(--muted);
+    }
+
+    /* Sections */
+    section {
+      padding: 48px 0;
+    }
+
+    .section-title {
+      font-size: 1.75rem;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+
+    /* Services Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .price-tag {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--accent-hover);
+    }
+
+    .card p {
+      color: var(--muted);
+    }
+
+    /* Testimonials */
+    .trust-section {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .quote-author {
+      font-weight: 600;
+      color: var(--primary);
+      font-size: 0.95rem;
+    }
+
+    /* Contact Form */
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    form {
+      display: grid;
+      gap: 16px;
+    }
+
+    .field {
+      display: grid;
+      gap: 6px;
+    }
+
+    label {
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 1rem;
+      background: #ffffff;
+      color: var(--text);
+    }
+
+    select {
+      max-width: 100%;
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    .form-status {
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      display: none;
+    }
+
+    .form-status.success {
+      display: block;
+      background: var(--success-bg);
+      color: var(--success-text);
+      border: 1px solid #a7f3d0;
+    }
+
+    .form-status.error {
+      display: block;
+      background: #fef2f2;
+      color: var(--error);
+      border: 1px solid #fecaca;
+    }
+
+    .form-status.warning {
+      display: block;
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border: 1px solid #fde68a;
+    }
+
+    footer {
+      text-align: center;
+      padding: 32px 20px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (min-width: 768px) {
+      .hero-grid {
+        grid-template-columns: 1.3fr 0.9fr;
+      }
+
+      .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .testimonials-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container nav-bar">
+      <a class="brand" href="#top">BrightPath Math &amp; SAT Tutoring</a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#services">Programs &amp; Rates</a>
+        <a href="#reviews">Testimonials</a>
+        <a href="#contact" class="btn btn-primary">Book Free Call</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Online via Zoom • Oakwood Public Library</span>
+          <h1>Calm, structured 1-on-1 math coaching that turns test anxiety into measurable confidence.</h1>
+          <p>
+            Private tutoring for high school students (Grades 9–12) preparing for Algebra II, Pre-Calculus, or the
+            Digital SAT—with clear weekly study plans and parent progress updates.
+          </p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary">Book Free Diagnostic Call</a>
+            <a href="#services" class="btn btn-secondary">See Programs &amp; Pricing</a>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Hours and session highlights">
+          <h2>Hours &amp; Session Format</h2>
+          <ul>
+            <li><strong>Hours:</strong> Tue–Sat, 3:30 PM – 8:00 PM</li>
+            <li><strong>Location:</strong> Online via Zoom + Oakwood Public Library study rooms</li>
+            <li><strong>Grades &amp; Subjects:</strong> Grades 9–12 — Algebra II, Pre-Calculus &amp; Digital SAT</li>
+            <li><strong>Parent Updates:</strong> Written progress notes after every coaching session</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <h2 class="section-title">Core Tutoring Programs</h2>
+        <p class="section-subtitle">Transparent options for Grades 9–12—start with a no-pressure diagnostic call.</p>
+
+        <div class="cards-grid">
+          <article class="card">
+            <div>
+              <h3>Free 20-Minute Diagnostic Call</h3>
+              <p>Review recent quiz or PSAT scores and build a realistic 8-week study roadmap.</p>
+            </div>
+            <div class="price-tag">$0</div>
+          </article>
+
+          <article class="card">
+            <div>
+              <h3>Weekly 1-on-1 Coaching</h3>
+              <p>Custom practice sets, step-by-step problem breakdowns, and parent progress notes after every
+                session.</p>
+            </div>
+            <div class="price-tag">$75 / hour</div>
+          </article>
+
+          <article class="card">
+            <div>
+              <h3>8-Session SAT Math Sprint</h3>
+              <p>Timed Desmos calculator strategies, error-log tracking, and two full mock section reviews.</p>
+            </div>
+            <div class="price-tag">$540 package</div>
+          </article>
+
+          <article class="card">
+            <div>
+              <h3>Home Visit Tutoring</h3>
+              <p>In-home 1-on-1 math or Digital SAT coaching tailored to your student’s schedule, including written
+                parent progress notes after every session.</p>
+            </div>
+            <div class="price-tag">Variable rate</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="reviews" class="trust-section">
+      <div class="container">
+        <h2 class="section-title">What Parents &amp; Students Say</h2>
+        <p class="section-subtitle">Real progress in confidence, homework habits, and Digital SAT Math scores.</p>
+
+        <div class="cards-grid testimonials-grid">
+          <blockquote class="card">
+            <p>“Our daughter jumped 110 points on her SAT Math section in two months—and actually stopped dreading
+              homework.”</p>
+            <footer class="quote-author">— Elena &amp; David R., Parents</footer>
+          </blockquote>
+
+          <blockquote class="card">
+            <p>“Clear explanations without making you feel silly for asking twice.”</p>
+            <footer class="quote-author">— Jordan M., 11th Grader</footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact-box">
+          <h2 class="section-title">Book Your Free 20-Minute Diagnostic Call</h2>
+          <p class="section-subtitle">Share your student’s grade level and target subject, and we will reply within one
+            business day.</p>
+
+          <!-- Static Contact Form powered by Web3Forms (https://web3forms.com) -->
+          <form id="contactForm" action="https://api.web3forms.com/submit" method="POST">
+            <!-- Replace YOUR_WEB3FORMS_ACCESS_KEY with your free key from https://web3forms.com -->
+            <input type="hidden" name="access_key" id="accessKeyInput" value="YOUR_WEB3FORMS_ACCESS_KEY" />
+            <input type="hidden" name="subject"
+              value="New Diagnostic Call Request — BrightPath Math &amp; SAT Tutoring" />
+            <!-- Honeypot field to reduce spam bots -->
+            <input type="checkbox" name="botcheck" style="display: none;" tabindex="-1" autocomplete="off" />
+
+            <div class="field">
+              <label for="name">Parent or Student Name</label>
+              <input id="name" name="name" type="text" placeholder="Elena Rodriguez" required />
+            </div>
+
+            <div class="field">
+              <label for="email">Email Address</label>
+              <input id="email" name="email" type="email" placeholder="elena@example.com" required />
+            </div>
+
+            <div class="field">
+              <label for="grade">Student Grade Level</label>
+              <select id="grade" name="student_grade" required>
+                <option value="9th Grade">9th Grade</option>
+                <option value="10th Grade">10th Grade</option>
+                <option value="11th Grade">11th Grade</option>
+                <option value="12th Grade">12th Grade</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="targetSubject">Target Subject</label>
+              <select id="targetSubject" name="target_subject" required>
+                <option value="Algebra II">Algebra II</option>
+                <option value="Pre-Calculus">Pre-Calculus</option>
+                <option value="Digital SAT Math">Digital SAT Math</option>
+                <option value="Algebra II / Pre-Calc + Digital SAT">Algebra II / Pre-Calc + Digital SAT</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="topic">Program / Topic</label>
+              <select id="topic" name="topic">
+                <option value="Free 20-Minute Diagnostic Call ($0)">Free 20-Minute Diagnostic Call ($0)</option>
+                <option value="Weekly 1-on-1 Coaching ($75/hour)">Weekly 1-on-1 Coaching ($75/hour)</option>
+                <option value="8-Session SAT Math Sprint ($540 package)">8-Session SAT Math Sprint ($540 package)</option>
+                <option value="Home Visit Tutoring (Variable rate)">Home Visit Tutoring (Variable rate)</option>
+                <option value="General Question (Zoom or Oakwood Library)">General Question (Zoom or Oakwood Library)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="message">Recent Scores, Goals &amp; Preferred Times</label>
+              <textarea id="message" name="message"
+                placeholder="E.g., 11th grader preparing for the Digital SAT, prefers Tue or Thu after 4:30 PM on Zoom or at Oakwood Public Library..."
+                required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" id="submitBtn">Book Free Diagnostic Call</button>
+            <div id="formStatus" class="form-status" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>BrightPath Math &amp; SAT Tutoring • Online via Zoom &amp; Oakwood Public Library Study Rooms • Tue–Sat 3:30 PM –
+      8:00 PM • hello@brightpathtutoring.example</p>
+  </footer>
+
+  <script>
+    const form = document.getElementById("contactForm");
+    const statusBox = document.getElementById("formStatus");
+    const submitBtn = document.getElementById("submitBtn");
+    const accessKeyInput = document.getElementById("accessKeyInput");
+
+    function showStatus(message, type) {
+      statusBox.textContent = message;
+      statusBox.className = `form-status ${type}`;
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const key = accessKeyInput.value.trim();
+      if (!key || key === "YOUR_WEB3FORMS_ACCESS_KEY") {
+        showStatus(
+          "Setup needed: Get a free Access Key at web3forms.com and paste it into the access_key input in index.html.",
+          "warning"
+        );
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending...";
+      statusBox.className = "form-status";
+      statusBox.textContent = "";
+
+      try {
+        const formData = new FormData(form);
+        const response = await fetch(form.action, {
+          method: "POST",
+          body: formData,
+          headers: { Accept: "application/json" },
+        });
+        const data = await response.json();
+
+        if (response.ok && data.success) {
+          showStatus("Thanks! Your diagnostic call request has been sent—we will reply shortly.", "success");
+          form.reset();
+        } else {
+          showStatus(data.message || "Could not send message. Please check your form details.", "error");
+        }
+      } catch (err) {
+        showStatus("Network error while sending. Please check your internet connection and try again.", "error");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Book Free Diagnostic Call";
+      }
+    });
+  </script>
+</body>
+
+</html>
